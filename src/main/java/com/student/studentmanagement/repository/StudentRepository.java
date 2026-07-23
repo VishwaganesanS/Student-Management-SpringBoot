@@ -5,6 +5,7 @@ import org.springframework.stereotype.Repository;
 
 import com.student.studentmanagement.model.Student;
 
+//Reads all the input and proceeds with Database (postgresql)
 @Repository
 public interface StudentRepository extends JpaRepository<Student, Integer> {
 

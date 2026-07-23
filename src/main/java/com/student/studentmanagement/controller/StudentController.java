@@ -17,32 +17,32 @@ public class StudentController {
         this.service = service;
     }
 
-    // GET ALL
+    // get all
     @GetMapping
     public List<Student> getAllStudents() {
         return service.getAllStudents();
     }
 
-    // GET BY ID
+    // get by id
     @GetMapping("/{id}")
     public Student getStudentById(@PathVariable Integer id) {
         return service.getStudentById(id);
     }
 
-    // CREATE
+    // Create
     @PostMapping
     public Student createStudent(@RequestBody Student student) {
         return service.saveStudent(student);
     }
 
-    // UPDATE
+    // update
     @PutMapping("/{id}")
     public Student updateStudent(@PathVariable Integer id,
             @RequestBody Student student) {
         return service.updateStudent(id, student);
     }
 
-    // DELETE
+    // Delete
     @DeleteMapping("/{id}")
     public String deleteStudent(@PathVariable Integer id) {
         service.deleteStudent(id);
