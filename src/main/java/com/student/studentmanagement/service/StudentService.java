@@ -2,6 +2,7 @@ package com.student.studentmanagement.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import com.student.studentmanagement.model.Student;
@@ -17,7 +18,7 @@ public class StudentService {
     }
 
     public List<Student> getAllStudents() {
-        return repository.findAll();
+        return repository.findAll(Sort.by("id"));
     }
 
     public Student getStudentById(Integer id) {
