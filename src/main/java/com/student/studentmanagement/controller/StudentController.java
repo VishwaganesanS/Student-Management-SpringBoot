@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.student.studentmanagement.model.Student;
 import com.student.studentmanagement.service.StudentService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/students")
@@ -26,19 +27,25 @@ public class StudentController {
     // get by id
     @GetMapping("/{id}")
     public Student getStudentById(@PathVariable Integer id) {
+        System.out.println("POST METHOD CALLED");
         return service.getStudentById(id);
+    }
+
+    @GetMapping("/testValidation")
+    public String testValidation(@Valid Student student) {
+        return "OK";
     }
 
     // Create
     @PostMapping
-    public Student createStudent(@RequestBody Student student) {
+    public Student createStudent(@Valid @RequestBody Student student) {
         return service.saveStudent(student);
     }
 
     // update
     @PutMapping("/{id}")
     public Student updateStudent(@PathVariable Integer id,
-            @RequestBody Student student) {
+            @Valid @RequestBody Student student) {
         return service.updateStudent(id, student);
     }
 
