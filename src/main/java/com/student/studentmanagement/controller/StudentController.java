@@ -37,8 +37,18 @@ public class StudentController {
     }
 
     // Create
+    /*
+     * @PostMapping
+     * public Student createStudent(@Valid @RequestBody Student student) {
+     * return service.saveStudent(student);
+     * }
+     */
+
     @PostMapping
     public Student createStudent(@Valid @RequestBody Student student) {
+
+        System.out.println("Name = '" + student.getName() + "'");
+
         return service.saveStudent(student);
     }
 
@@ -60,5 +70,11 @@ public class StudentController {
     public String hello() {
         System.out.println("HELLO ENDPOINT HIT");
         return "Hello";
+    }
+
+    @GetMapping("/department/{name}")
+    public List<Student> getByDepartment(
+            @PathVariable String name) {
+        return service.getStudentByDepartment(name);
     }
 }

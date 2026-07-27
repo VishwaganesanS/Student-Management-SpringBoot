@@ -17,18 +17,27 @@ public class StudentService {
         this.repository = repository;
     }
 
+    // Sends the request and gets the List of Students in order
     public List<Student> getAllStudents() {
         return repository.findAll(Sort.by("id"));
     }
 
+    // Sends the requesr and gets the List of Id (GET)
     public Student getStudentById(Integer id) {
         return repository.findById(id).orElse(null);
     }
 
     public Student saveStudent(Student student) {
+
         return repository.save(student);
     }
 
+    public List<Student> getStudentByDepartment(String department) {
+        return repository.getStudentByDepartment(department);
+    }
+
+    // if the request as asked it should provide the below details along with the id
+    // (PUT)
     public Student updateStudent(Integer id, Student student) {
 
         Student existingStudent = repository.findById(id).orElse(null);
@@ -44,6 +53,8 @@ public class StudentService {
         return null;
     }
 
+    // if the user asked to delete the row this request goes in and sends the result
+    // (DELETE)
     public void deleteStudent(Integer id) {
         repository.deleteById(id);
     }
