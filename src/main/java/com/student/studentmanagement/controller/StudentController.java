@@ -24,6 +24,16 @@ public class StudentController {
         return service.getAllStudents();
     }
 
+    @GetMapping("/JQPA")
+    public List<Student> getAllStudentsJPQA() {
+        return service.getAllStudentsJPQA();
+    }
+
+    @GetMapping("/name/{name}")
+    public List<Student> getStudentByName(@PathVariable String name) {
+        return service.getStudentByName(name);
+    }
+
     // get by id
     @GetMapping("/{id}")
     public Student getStudentById(@PathVariable Integer id) {
@@ -34,6 +44,11 @@ public class StudentController {
     @GetMapping("/testValidation")
     public String testValidation(@Valid Student student) {
         return "OK";
+    }
+
+    @GetMapping("/email/{email}")
+    public List<Student> getStudentByEmail(@PathVariable String email) {
+        return service.getStudentByEmail(email);
     }
 
     // Create

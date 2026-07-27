@@ -22,9 +22,17 @@ public class StudentService {
         return repository.findAll(Sort.by("id"));
     }
 
+    public List<Student> getAllStudentsJPQA() {
+        return repository.getAllStudents();
+    }
+
     // Sends the requesr and gets the List of Id (GET)
     public Student getStudentById(Integer id) {
         return repository.findById(id).orElse(null);
+    }
+
+    public List<Student> getStudentByName(String name) {
+        return repository.getStudentByName(name);
     }
 
     public Student saveStudent(Student student) {
@@ -34,6 +42,10 @@ public class StudentService {
 
     public List<Student> getStudentByDepartment(String department) {
         return repository.getStudentByDepartment(department);
+    }
+
+    public List<Student> getStudentByEmail(String email) {
+        return repository.getStudentByEmail(email);
     }
 
     // if the request as asked it should provide the below details along with the id
