@@ -92,4 +92,11 @@ public class StudentController {
             @PathVariable String name) {
         return service.getStudentByDepartment(name);
     }
+
+    @GetMapping("/Search")
+    public List<Student> getStudentByNameAndEmail(
+            @RequestParam String name,
+            @RequestParam String email) {
+        return service.getStudentByNameAndEmail(name, email);
+    }
 }

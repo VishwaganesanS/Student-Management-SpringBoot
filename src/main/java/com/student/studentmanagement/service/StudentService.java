@@ -48,6 +48,10 @@ public class StudentService {
         return repository.getStudentByEmail(email);
     }
 
+    public List<Student> getStudentByNameAndEmail(String name, String email) {
+        return repository.findByNameAndEmail(name, email);
+    }
+
     // if the request as asked it should provide the below details along with the id
     // (PUT)
     public Student updateStudent(Integer id, Student student) {
