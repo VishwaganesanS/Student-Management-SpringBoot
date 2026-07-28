@@ -49,4 +49,16 @@ public interface StudentRepository extends JpaRepository<Student, Integer> {
 
         List<Student> findByNameAndEmail(String name, String email);
 
+        List<Student> findByDepartmentDepartmentName(String Departmentname);
+
+        List<Student> findByNameContaining(String keyword);
+
+        List<Student> findByNameStartingWith(String prefix);
+
+        List<Student> findByNameEndingWith(String suffix);
+
+        List<Student> findByEmailContaining(String keyowrd);
+
+        List<Student> findByNameIgnoreCase(String name);
+
 }
