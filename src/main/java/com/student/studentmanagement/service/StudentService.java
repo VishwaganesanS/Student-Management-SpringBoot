@@ -8,6 +8,9 @@ import org.springframework.stereotype.Service;
 import com.student.studentmanagement.model.Student;
 import com.student.studentmanagement.repository.StudentRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 @Service
 public class StudentService {
 
@@ -46,6 +49,46 @@ public class StudentService {
 
     public List<Student> getStudentByEmail(String email) {
         return repository.getStudentByEmail(email);
+    }
+
+    public List<Student> getStudentByNameAndEmail(String name, String email) {
+        return repository.findByNameAndEmail(name, email);
+    }
+
+    public List<Student> getStudentByNameContaining(String keyword) {
+        return repository.findByNameContaining(keyword);
+    }
+
+    public List<Student> getStudentByNameStartingWith(String prefix) {
+        return repository.findByNameStartingWith(prefix);
+    }
+
+    public List<Student> getStudentByDepartmentDepartmentName(String Departmentname) {
+        return repository.findByDepartmentDepartmentName(Departmentname);
+    }
+
+    public List<Student> getStudentByNameEndingWith(String suffix) {
+        return repository.findByNameEndingWith(suffix);
+    }
+
+    public List<Student> getStudentByEmailContaining(String keyword) {
+        return repository.findByEmailContaining(keyword);
+    }
+
+    public List<Student> getStudentByNameIgnoreCase(String name) {
+        return repository.findByNameIgnoreCase(name);
+    }
+
+    public Page<Student> getStudents(Pageable pageable) {
+        return repository.findAll(pageable);
+    }
+
+    public List<Student> getStudentsSorted(String field) {
+        return repository.findAll(Sort.by(field));
+    }
+
+    public List<Student> getStudentsSortedDesc(String field) {
+        return repository.findAll(Sort.by(field).descending());
     }
 
     // if the request as asked it should provide the below details along with the id

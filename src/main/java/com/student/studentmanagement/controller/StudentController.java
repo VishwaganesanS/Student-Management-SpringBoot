@@ -8,6 +8,9 @@ import com.student.studentmanagement.model.Student;
 import com.student.studentmanagement.service.StudentService;
 import jakarta.validation.Valid;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 @RestController
 @RequestMapping("/students")
 public class StudentController {
@@ -87,9 +90,63 @@ public class StudentController {
         return "Hello";
     }
 
-    @GetMapping("/department/{name}")
-    public List<Student> getByDepartment(
+    @GetMapping("/Search")
+    public List<Student> getStudentByNameAndEmail(
+            @RequestParam String name,
+            @RequestParam String email) {
+        return service.getStudentByNameAndEmail(name, email);
+    }
+
+    @GetMapping("/name/contains/{keyword}")
+    public List<Student> getStudentByNameContaining(
+            @PathVariable String keyword) {
+        return service.getStudentByNameContaining(keyword);
+    }
+
+    @GetMapping("/name/starting/{prefix}")
+    public List<Student> getStudentByNameStartingWith(
+            @PathVariable String prefix) {
+        return service.getStudentByNameStartingWith(prefix);
+    }
+
+    @GetMapping("/department/{department}")
+    public List<Student> getStudentByDepartmentDepartmentName(
+            @PathVariable String department) {
+        return service.getStudentByDepartmentDepartmentName(department);
+    }
+
+    @GetMapping("/name/ending/{suffix}")
+    public List<Student> getStudentByNameEndingWith(
+            @PathVariable String suffix) {
+        return service.getStudentByNameEndingWith(suffix);
+    }
+
+    @GetMapping("/email/contains/{keyword}")
+    public List<Student> getStudentByEmailContaining(
+            @PathVariable String keyword) {
+        return service.getStudentByEmailContaining(keyword);
+    }
+
+    @GetMapping("/name/ignorecase/{name}")
+    public List<Student> getStudentByNameIgnoreCase(
             @PathVariable String name) {
-        return service.getStudentByDepartment(name);
+        return service.getStudentByNameIgnoreCase(name);
+    }
+
+    @GetMapping("/page")
+    public Page<Student> getStudents(Pageable pageable) {
+        return service.getStudents(pageable);
+    }
+
+    @GetMapping("/sort/{field}")
+    public List<Student> getStudentsSorted(
+            @PathVariable String field) {
+        return service.getStudentsSorted(field);
+    }
+
+    @GetMapping("/sortdesc/{field}")
+    public List<Student> getStudentsSortedDesc(
+            @PathVariable String field) {
+        return service.getStudentsSortedDesc(field);
     }
 }
