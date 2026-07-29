@@ -2,9 +2,6 @@ package com.student.studentmanagement.model;
 
 import java.util.List;
 
-import org.hibernate.validator.constraints.ISBN;
-import org.springframework.boot.convert.DataSizeUnit;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.*;
@@ -26,7 +23,7 @@ public class Department {
     @Column(name = "department_name", nullable = false, unique = true)
     private String departmentName;
 
-    @OneToMany(mappedBy = "department")
+    @OneToMany(mappedBy = "department", fetch = FetchType.EAGER)
     @JsonIgnore
     private List<Student> students;
 }
