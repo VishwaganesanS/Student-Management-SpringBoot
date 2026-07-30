@@ -11,6 +11,8 @@ import com.student.studentmanagement.model.Student;
 import com.student.studentmanagement.repository.DepartmentRepository;
 import com.student.studentmanagement.repository.StudentRepository;
 
+import org.springframework.transaction.annotation.Transactional;
+
 import com.student.studentmanagement.repository.CourseRepository;
 import com.student.studentmanagement.repository.IDCardRepository;
 
@@ -24,8 +26,13 @@ import com.student.studentmanagement.model.Course;
 
 import org.modelmapper.ModelMapper;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @Service
 public class StudentService {
+
+    private static final Logger logger = LoggerFactory.getLogger(StudentService.class);
 
     private final StudentRepository repository;
 
@@ -51,6 +58,7 @@ public class StudentService {
         return repository.getStudentByName(name);
     }
 
+    @Transactional
     public StudentResponseDTO saveStudent(StudentRequestDTO dto) {
         Student student = new Student();
         // Basic Fields

@@ -1,0 +1,15 @@
+/*
+ * //logg saving
+ * logger.info("Saving Student")
+ * 
+ * //using placeholder
+ * logger.info ("Student name:{}",student.getName)
+ * 
+ * //Multiple placeholder
+ * logger.info
+ * ("Student {} belongs to {}",student.getName,department.getDepartmentName());
+ * 
+ * //logging an exception
+ * logger.error("Error while saving a student", e);
+ * 
+ */
