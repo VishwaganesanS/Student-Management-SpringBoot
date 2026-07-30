@@ -5,11 +5,22 @@ import java.util.List;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import com.student.studentmanagement.dto.StudentRequestDTO;
+import com.student.studentmanagement.dto.StudentResponseDTO;
 import com.student.studentmanagement.model.Student;
+import com.student.studentmanagement.repository.DepartmentRepository;
 import com.student.studentmanagement.repository.StudentRepository;
 
+import com.student.studentmanagement.repository.CourseRepository;
+import com.student.studentmanagement.repository.IDCardRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import com.student.studentmanagement.model.Department;
+import com.student.studentmanagement.model.IDCard;
+import com.student.studentmanagement.model.Course;
 
 @Service
 public class StudentService {
@@ -38,9 +49,36 @@ public class StudentService {
         return repository.getStudentByName(name);
     }
 
-    public Student saveStudent(Student student) {
+    public StudentResponseDTO saveStudent(StudentRequestDTO dto) {
+        Student student = new Student();
+        // Basic Fields
+        student.setName(dto.getName());
+        student.setEmail(dto.getEmail());
 
-        return repository.save(student);
+        // Department
+        Department department = departmentRepository.findById(dto.getDepartmentId()).orElseThrow();
+        student.setDepartment(department);
+
+        // IDCard
+        IDCard idCard = idCardRepository.findById(dto.getIdCardId()).orElseThrow();
+        student.setIdCard(idCard);
+
+        // Course
+        List<Course> courses = courseRepository.findAllById(dto.getCourseIds());
+        student.setCourses(courses);
+
+        Student savedStudent = repository.save(student);
+
+        StudentResponseDTO response = new StudentResponseDTO();
+        response.setId(savedStudent.getId());
+        response.setName(savedStudent.getName());
+        response.setEmail(savedStudent.getEmail());
+        response.setDepartmentName(savedStudent.getDepartment().getDepartmentName());
+        response.setCardNumber(savedStudent.getIdCard().getCardNumber());
+        response.setCourseNames(
+                savedStudent.getCourses().stream().map(Course::getCourseName).toList());
+        return response;
+
     }
 
     public List<Student> getStudentByDepartment(String department) {
@@ -90,6 +128,15 @@ public class StudentService {
     public List<Student> getStudentsSortedDesc(String field) {
         return repository.findAll(Sort.by(field).descending());
     }
+
+    @Autowired
+    private DepartmentRepository departmentRepository;
+
+    @Autowired
+    private IDCardRepository idCardRepository;
+
+    @Autowired
+    private CourseRepository courseRepository;
 
     // if the request as asked it should provide the below details along with the id
     // (PUT)
