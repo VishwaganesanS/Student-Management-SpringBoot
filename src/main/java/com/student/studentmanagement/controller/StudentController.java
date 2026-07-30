@@ -11,6 +11,9 @@ import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import com.student.studentmanagement.dto.StudentRequestDTO;
+import com.student.studentmanagement.dto.StudentResponseDTO;
+
 @RestController
 @RequestMapping("/students")
 public class StudentController {
@@ -63,11 +66,8 @@ public class StudentController {
      */
 
     @PostMapping
-    public Student createStudent(@Valid @RequestBody Student student) {
-
-        System.out.println("Name = '" + student.getName() + "'");
-
-        return service.saveStudent(student);
+    public StudentResponseDTO createStudent(@RequestBody StudentRequestDTO dto) {
+        return service.saveStudent(dto);
     }
 
     // update
