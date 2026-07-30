@@ -22,6 +22,8 @@ import com.student.studentmanagement.model.Department;
 import com.student.studentmanagement.model.IDCard;
 import com.student.studentmanagement.model.Course;
 
+import org.modelmapper.ModelMapper;
+
 @Service
 public class StudentService {
 
@@ -56,11 +58,13 @@ public class StudentService {
         student.setEmail(dto.getEmail());
 
         // Department
-        Department department = departmentRepository.findById(dto.getDepartmentId()).orElseThrow();
+        Department department = departmentRepository.findById(dto.getDepartmentId())
+                .orElseThrow();
         student.setDepartment(department);
 
         // IDCard
-        IDCard idCard = idCardRepository.findById(dto.getIdCardId()).orElseThrow();
+        IDCard idCard = idCardRepository.findById(dto.getIdCardId())
+                .orElseThrow();
         student.setIdCard(idCard);
 
         // Course
@@ -69,17 +73,35 @@ public class StudentService {
 
         Student savedStudent = repository.save(student);
 
-        StudentResponseDTO response = new StudentResponseDTO();
-        response.setId(savedStudent.getId());
-        response.setName(savedStudent.getName());
-        response.setEmail(savedStudent.getEmail());
+        StudentResponseDTO response = modelMapper.map(savedStudent, StudentResponseDTO.class);
+
         response.setDepartmentName(savedStudent.getDepartment().getDepartmentName());
+
         response.setCardNumber(savedStudent.getIdCard().getCardNumber());
-        response.setCourseNames(
-                savedStudent.getCourses().stream().map(Course::getCourseName).toList());
+
+        response.setCourseNames(savedStudent.getCourses().stream().map(Course::getCourseName).toList());
         return response;
 
     }
+
+    /*
+     * StudentResponseDTO response = new StudentResponseDTO();
+     * response.setId(savedStudent.getId());
+     * response.setName(savedStudent.getName());
+     * response.setEmail(savedStudent.getEmail());
+     * response.setDepartmentName(savedStudent.getDepartment().getDepartmentName());
+     * response.setCardNumber(savedStudent.getIdCard().getCardNumber());
+     * response.setCourseNames(
+     * savedStudent.getCourses().stream().map(Course::getCourseName).toList());
+     * return response;
+     * 
+     * 
+     * StudentResponseDTO response = modelMapper.map(savedStudent,
+     * StudentResponseDTO.class);
+     * return response;
+     * 
+     * }
+     */
 
     public List<Student> getStudentByDepartment(String department) {
         return repository.getStudentByDepartment(department);
@@ -137,6 +159,9 @@ public class StudentService {
 
     @Autowired
     private CourseRepository courseRepository;
+
+    @Autowired
+    private ModelMapper modelMapper;
 
     // if the request as asked it should provide the below details along with the id
     // (PUT)
