@@ -4,6 +4,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import java.util.List;
+
+import javax.print.DocFlavor.STRING;
+
 import org.springframework.data.repository.query.Param;
 
 import com.student.studentmanagement.model.Student;
@@ -60,5 +63,4 @@ public interface StudentRepository extends JpaRepository<Student, Integer> {
         List<Student> findByEmailContaining(String keyowrd);
 
         List<Student> findByNameIgnoreCase(String name);
-
 }
